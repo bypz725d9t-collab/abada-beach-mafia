@@ -36,8 +36,8 @@ const CONFIG = {
   const FILM = 9.6;
   // posição do abadá em cada momento: x (vw), y (svh), escala, giro Y, inclinação
   const K = [
-    { u: -1,   x: 0,   y: 3,  s: 1,    ry: 0,    rz: -3 },
-    { u: 0,    x: 0,   y: 3,  s: 1,    ry: 0,    rz: -3 },
+    { u: -1,   x: 0,   y: 3,  s: .88,    ry: 0,    rz: -3 },
+    { u: 0,    x: 0,   y: 3,  s: .88,    ry: 0,    rz: -3 },
     { u: 1,    x: 17,  y: 2,  s: .98,  ry: -22,  rz: 4 },
     { u: 1.35, x: 17,  y: 2,  s: .98,  ry: -22,  rz: 4 },
     { u: 2.0,  x: -17, y: 2,  s: .98,  ry: -200, rz: -4 },
