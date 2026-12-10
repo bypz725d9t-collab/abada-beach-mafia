@@ -3,7 +3,7 @@
 //  O que estiver vazio aparece no site como "Em breve".
 // ============================================================
 const CONFIG = {
-  whatsapp: "",            // só números, com 55 e DDD. Ex.: "5591999999999"
+  whatsapp: "5591985144274", // só números, com 55 e DDD. Ex.: "5591999999999"
   preco: "",               // ex.: "R$ 120,00"
   lote: "1º lote",
   tamanhos: ["P", "M", "G", "GG"],
