@@ -98,11 +98,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.7;animation:twinkle 3s ease-in-out infinite}
 @keyframes twinkle{50%{opacity:.15}}
 .farol{position:absolute;left:6vw;bottom:-2svh;height:66svh;aspect-ratio:440/640}
-.farol img{height:100%;width:auto;position:relative;filter:drop-shadow(0 0 30px rgba(240,235,30,.25))}
+.farol img,.farol-svg{height:100%;width:auto;position:relative;filter:drop-shadow(0 0 24px rgba(240,235,30,.3))}
 .beam{position:absolute;left:51%;top:17%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;
   background:conic-gradient(from 0deg,transparent 0deg 70deg,rgba(255,250,170,.0) 70deg,rgba(255,250,170,.38) 84deg,rgba(255,250,170,.0) 98deg,transparent 98deg 250deg,rgba(255,250,170,.0) 250deg,rgba(255,250,170,.3) 264deg,rgba(255,250,170,.0) 278deg,transparent 278deg);
   -webkit-mask-image:radial-gradient(closest-side,#000 2%,rgba(0,0,0,.5) 30%,transparent 62%);mask-image:radial-gradient(closest-side,#000 2%,rgba(0,0,0,.5) 30%,transparent 62%);
   filter:blur(4px);mix-blend-mode:screen;animation:spin 9s linear infinite}
+
+/* farol real de Salinópolis, versão noturna */
+.farol-foto{position:absolute;left:0;top:50%;height:100%;min-width:100%;aspect-ratio:16/9;transform:translateY(-50%);
+  background:url(media/farol-noite-d.webp) left center/cover no-repeat}
+.farol-foto .beam{left:23.96%;top:10.9%;width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;filter:blur(6px);opacity:.9}
+@media (max-width:860px){
+  .farol-foto{aspect-ratio:9/16;background-image:url(media/farol-noite-m.webp)}
+  .farol-foto .beam{left:32.95%;top:14.26%}
+}
+@media (min-aspect-ratio:16/9){.farol-foto{width:100%;height:auto}}
 
 /* palavras gigantes */
 .sc{display:flex;align-items:center;padding:0 var(--pad);z-index:1}
@@ -111,6 +121,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mega.l{text-align:left}
 .mega.r{width:100%;text-align:right}
 .mega.two{line-height:.82;white-space:normal}
+.mega.night i,.mega.night span{display:block;white-space:nowrap;font-style:normal}
 .mega.night span{color:var(--yellow)}
 .hero-word{width:100%;display:flex;justify-content:space-between;font-size:clamp(80px,11.6vw,240px)}
 .sc:has(.mega.c){justify-content:center}
@@ -161,7 +172,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cap-c .num{align-self:center}
 .cap-bl{align-items:flex-end;text-align:right}
 .cap-bl .num{align-self:flex-end}
-.mega.night{font-size:clamp(90px,18vw,360px)}
+.mega.night{font-size:clamp(90px,15vw,300px)}
 .cap-c p{text-shadow:0 2px 18px rgba(0,40,140,.55)}
 .cap-c{align-items:center;text-align:center}
 .cap-c p{max-width:36ch}
@@ -185,6 +196,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .sc{align-items:flex-start;padding-top:15svh}
   .mega{font-size:27vw}
   .mega.two{font-size:22vw}
+  .mega.night{font-size:18.5vw}
   .hero-word{display:block;text-align:center;font-size:22vw;line-height:.82}
   .hero-word span{display:block}
   .ui-hero{padding-top:84px}
