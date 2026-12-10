@@ -192,6 +192,58 @@ const CONFIG = {
   addEventListener("resize", () => { setFilmHeight(); render(); });
   render();
 
+
+  /* ---------- Rolagem suave (só mouse, computador) ---------- */
+  if (!reduce && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    let target = scrollY, cur = scrollY, running = false, lastSet = -1;
+    const maxY = () => document.documentElement.scrollHeight - innerHeight;
+    const step = () => {
+      cur += (target - cur) * .11;
+      if (Math.abs(target - cur) < .5) cur = target;
+      lastSet = Math.round(cur);
+      scrollTo(0, cur);
+      if (cur !== target) requestAnimationFrame(step); else running = false;
+    };
+    addEventListener("wheel", (e) => {
+      if (e.ctrlKey || e.defaultPrevented) return;
+      if (e.target.closest && e.target.closest(".areia-cards")) return;
+      e.preventDefault();
+      if (!running) { cur = scrollY; target = scrollY; }
+      const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+      target = Math.max(0, Math.min(maxY(), target + d));
+      if (!running) { running = true; requestAnimationFrame(step); }
+    }, { passive: false });
+    // teclado, barra de rolagem e links: acompanha sem brigar
+    addEventListener("scroll", () => { if (!running) { target = cur = scrollY; } }, { passive: true });
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a.dataset.go) return;
+      const el = document.querySelector(a.getAttribute("href"));
+      if (!el) return;
+      e.preventDefault();
+      cur = scrollY; target = Math.min(maxY(), el.getBoundingClientRect().top + scrollY);
+      if (!running) { running = true; requestAnimationFrame(step); }
+    });
+  }
+
+  /* ---------- Cursor ---------- */
+  const cursor = $("#cursor");
+  if (cursor && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    document.documentElement.classList.add("has-cursor");
+    let cx = -100, cy = -100, tx = -100, ty = -100;
+    addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; cursor.classList.remove("hide"); }, { passive: true });
+    document.addEventListener("pointerleave", () => cursor.classList.add("hide"));
+    document.addEventListener("pointerover", (e) => {
+      cursor.classList.toggle("big", !!(e.target.closest && e.target.closest("a,button,.ac,.flip")));
+    });
+    const tick = () => {
+      cx += (tx - cx) * .22; cy += (ty - cy) * .22;
+      cursor.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
   /* ---------- Virar o abadá na compra ---------- */
   const flip = $("#flip");
   flip.addEventListener("click", () => flip.classList.toggle("turned"));
