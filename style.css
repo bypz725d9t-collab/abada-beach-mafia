@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--royal);
   clip-path:inset(0 0 0 0 round 0);animation:open 1.6s cubic-bezier(.7,0,.15,1) 1.35s both;z-index:6}
 @keyframes open{
-  0%{clip-path:inset(42% 40% 42% 40% round 26px)}
+  0%{clip-path:inset(50% 50% 50% 50% round 26px)}
   30%{clip-path:inset(30% 32% 30% 32% round 26px)}
   100%{clip-path:inset(0 0 0 0 round 0)}
 }
